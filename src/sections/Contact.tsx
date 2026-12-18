@@ -12,9 +12,9 @@ export default function Contact() {
   return (
     <section id="contact" className="container-x py-24 md:py-40">
       <SectionHeading
-        eyebrow="Private Viewing"
-        title="An appointment, just for you"
-        intro="Visit the atelier or arrange a private presentation. We will respond within one business day."
+        eyebrow="Visit the Maison"
+        title="An appointment at the atelier"
+        intro="Arrange a private viewing with the family. We reply within one business day."
       />
 
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">

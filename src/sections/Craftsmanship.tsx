@@ -11,9 +11,9 @@ export default function Craftsmanship() {
     <section id="craftsmanship" className="border-t border-border bg-ink-raised py-24 md:py-40">
       <div className="container-x">
         <SectionHeading
-          eyebrow="Craftsmanship"
-          title="Made slowly, by hand"
-          intro="Every piece passes through the same quiet atelier, from molten gold to final polish."
+          eyebrow="The Atelier"
+          title="Three generations at the bench"
+          intro="Since 1952 every piece has passed through the same workshop: stones chosen by eye, gold poured and set by hand."
         />
 
         <Reveal>

@@ -15,9 +15,9 @@ export default function Collections() {
   return (
     <section id="collections" className="container-x py-24 md:py-40">
       <SectionHeading
-        eyebrow="The Collections"
-        title="Four houses of light"
-        intro="Aurelia, Éternelle, Nocturne and Soleil: each piece made to be held for a lifetime."
+        eyebrow="The House Collections"
+        title="Four lines, one bench"
+        intro="Aurelia, Éternelle, Nocturne and Soleil. Each is drawn, cast and finished in the same workshop."
       />
 
       <Reveal>

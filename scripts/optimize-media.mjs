@@ -36,11 +36,8 @@ async function clean(input) {
 for (const file of readdirSync(SRC)) {
   const input = join(SRC, file)
 
-  if (file.endsWith('.mp4')) {
-    copyFileSync(input, join(OUT, file))
-    console.log(`${file}  copied (${kb(input)} KB)`)
-    continue
-  }
+  // videos are handled by scripts/enhance-video.mjs
+  if (file.endsWith('.mp4')) continue
   if (!file.endsWith('.webp')) continue
 
   if (file.startsWith('og-image')) {

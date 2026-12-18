@@ -1,11 +1,11 @@
 /** Single source of truth for brand copy and navigation. Edit here, not in components. */
 export const site = {
   name: 'Luxe Jewels',
-  tagline: 'Fine jewellery, quietly extraordinary.',
+  tagline: 'Handcrafted in gold since 1952.',
   /** `id` matches the section id on the page */
   nav: [
     { label: 'Collections', id: 'collections' },
-    { label: 'Craftsmanship', id: 'craftsmanship' },
+    { label: 'The Atelier', id: 'craftsmanship' },
     { label: 'Contact', id: 'contact' },
   ],
   cta: { label: 'Private Viewing', id: 'contact' },
