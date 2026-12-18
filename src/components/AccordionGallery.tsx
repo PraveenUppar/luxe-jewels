@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useEffect, useState, useCallback, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
 import { gsap } from 'gsap';
@@ -246,7 +246,7 @@ const AccordionGallery = ({
                 ref={(el: HTMLElement | null) => {
                   mediaRefs.current[i] = el;
                 }}
-                className="absolute top-1/2 left-1/2 [filter:grayscale(var(--ag-gray,1))]"
+                className="absolute top-1/2 left-1/2 [filter:grayscale(var(--ag-gray,1))] max-[520px]:!w-full"
                 style={{
                   width: vertical ? '100%' : 'var(--ag-media-size, 320px)',
                   height: vertical ? 'var(--ag-media-size, 320px)' : '100%',
@@ -285,7 +285,7 @@ const AccordionGallery = ({
                   ref={(el: HTMLElement | null) => {
                     textRefs.current[i] = el;
                   }}
-                  className="overflow-hidden text-ellipsis whitespace-nowrap text-[clamp(1rem,1.4vw,1.4rem)] font-semibold tracking-[0.01em] opacity-0 [text-shadow:0_2px_14px_rgba(0,0,0,0.55)]"
+                  className="overflow-hidden text-ellipsis whitespace-nowrap font-display text-[clamp(1.25rem,1.8vw,1.75rem)] font-normal tracking-[0.02em] opacity-0 [text-shadow:0_2px_14px_rgba(0,0,0,0.55)]"
                   style={{ color: textColor }}
                 >
                   {item.label}
