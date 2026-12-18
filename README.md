@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Luxe Jewels
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single-page luxury jewellery showcase: dark, mobile-first, with gold accents. Concept project; imagery is AI-generated.
 
-Currently, two official plugins are available:
+**Stack:** Vite, React, TypeScript, Tailwind v4, shadcn/ui, [React Bits](https://reactbits.dev), Motion, GSAP, Lenis.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run dev:phone    # also reachable from a phone on the same Wi-Fi
+npm run build        # production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Media
+
+Put original images and videos in `media-src/raw/` (not committed), then run:
+
+```bash
+npm run media        # images -> optimized webp, videos -> 1080p, into public/media
+```
+
+## Where things are
+
+- `src/sections/` page sections, in order of appearance set in `src/App.tsx`
+- `src/components/` React Bits effects, shared pieces, layout
+- `src/data/` and `src/lib/site.ts` copy, collections, pieces, nav
+- `src/index.css` colours and fonts (Bodoni Moda + Manrope)
+
+## Deploy
+
+Free on Cloudflare Pages. See [docs/deploy.md](docs/deploy.md).
+
+The appointment form is a demo and sends nothing until a form service is connected.
