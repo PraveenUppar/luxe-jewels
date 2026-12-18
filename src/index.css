@@ -118,6 +118,17 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Page gutter + max width, used by every section */
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.5rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
