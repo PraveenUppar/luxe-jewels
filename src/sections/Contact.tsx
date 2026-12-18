@@ -1,4 +1,5 @@
 import AppointmentForm from '@/components/AppointmentForm'
+import Lanyard from '@/components/Lanyard'
 import Reveal from '@/components/Reveal'
 import SectionHeading from '@/components/SectionHeading'
 
@@ -20,12 +21,25 @@ export default function Contact() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal>
           <div className="flex flex-col gap-10">
-            <img
-              src="/media/contact-room.webp"
-              alt="An intimate private viewing room with two velvet chairs and a marble table"
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
-            />
+            {/* a gold pass hangs here and swings when dragged */}
+            <div className="relative h-[480px] overflow-hidden border border-gold/20 bg-ink-raised lg:h-[560px]">
+              <Lanyard
+                frontImage="/media/p3-eternelle-solitaire.webp"
+                backImage="/media/p2-lumiere-pendant.webp"
+                cardColor="#c9a96a"
+                imageFit="contain"
+                finish="metallic"
+                metal="gold"
+                strapColor="#1a1714"
+                strapLength={0.45}
+                size={0.6}
+                breeze={0.1}
+                damping={0.85}
+              />
+              <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center text-xs uppercase tracking-[0.4em] text-gold/80">
+                Drag the card
+              </p>
+            </div>
             <div className="grid gap-8 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               {details.map((d) => (
                 <div key={d.label}>

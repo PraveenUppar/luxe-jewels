@@ -8,7 +8,7 @@ export default function Statement() {
   const calm = useMediaQuery('(prefers-reduced-motion: reduce)')
 
   return (
-    <section className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden border-t border-border bg-ink py-28">
+    <section id="home" className="relative isolate flex min-h-svh items-center justify-center overflow-hidden border-t border-border bg-ink py-28">
       <div aria-hidden className="absolute inset-0 -z-10">
         {wide && !calm ? (
           <LineSpiral

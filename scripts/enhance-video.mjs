@@ -25,7 +25,7 @@ const filters = [
   'format=yuv420p',
 ].join(',')
 
-for (const name of ['hero-loop']) {
+for (const name of ['hero-loop', 'eternelle-loop']) {
   const input = `${SRC}/${name}.mp4`
   const output = `${OUT}/${name}.mp4`
   if (!existsSync(input)) {
