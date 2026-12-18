@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/jost/300.css";
+@import "@fontsource/jost/400.css";
+@import "@fontsource/jost/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   DESIGN TOKENS: the single place to retheme the whole site.
+   "Make it warmer" / "more gold" = edit the raw palette below.
+   Palette: near-black ink, warm ivory text, champagne gold (accent only).
+   The site is dark-only, so semantic tokens live in :root (no .dark block).
+   ========================================================================== */
+:root {
+  /* raw palette */
+  --ink: #0c0b0a;
+  --ink-raised: #151311;
+  --ink-line: #2a2622;
+  --ivory: #f3ece0;
+  --ivory-muted: #a79e90;
+  --gold: #c9a96a;
+  --gold-soft: #e2cc9c;
+
+  --radius: 0.25rem;
+
+  /* shadcn semantic tokens mapped onto the palette */
+  --background: var(--ink);
+  --foreground: var(--ivory);
+  --card: var(--ink-raised);
+  --card-foreground: var(--ivory);
+  --popover: var(--ink-raised);
+  --popover-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-raised);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--ink-raised);
+  --muted-foreground: var(--ivory-muted);
+  --accent: var(--ink-raised);
+  --accent-foreground: var(--gold-soft);
+  --destructive: #b5473d;
+  --border: var(--ink-line);
+  --input: var(--ink-line);
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--gold-soft);
+  --chart-3: var(--ivory-muted);
+  --chart-4: var(--ink-line);
+  --chart-5: var(--ivory);
+  --sidebar: var(--ink-raised);
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--ink);
+  --sidebar-accent-foreground: var(--gold-soft);
+  --sidebar-border: var(--ink-line);
+  --sidebar-ring: var(--gold);
+}
+
+@theme inline {
+  /* exactly two typefaces */
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* brand utilities: bg-gold, text-ivory, ... */
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    min-height: 100svh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
